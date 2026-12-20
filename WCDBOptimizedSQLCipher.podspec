@@ -159,7 +159,7 @@ Pod::Spec.new do |sqlcipher|
   ]
   sqlcipher.watchos.deployment_target = "2.0"
   sqlcipher.tvos.deployment_target = "9.0"
-  sqlcipher.osx.deployment_target = "10.13"
+  sqlcipher.osx.deployment_target = "12.0"
   sqlcipher.ios.deployment_target = "9.0"
   sqlcipher.frameworks = "Security", "Foundation"
   sqlcipher.requires_arc = false
