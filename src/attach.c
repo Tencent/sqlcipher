@@ -145,6 +145,20 @@ static void attachFunc(
     ** or may not be initialized.
     */
     flags = db->openFlags;
+    /* SQLITE_OPEN_MAINDB_READONLY is a WCDB private flag that asks the VFS
+    ** to open the main database file with a read-only descriptor, so that
+    ** writes are redirected into the WAL file.  It is only meaningful for
+    ** the main database of a connection.  Attached databases are opened
+    ** through this same attachFunc(); they would otherwise inherit the flag,
+    ** and unixOpen() would then create the attached file with an
+    ** O_RDONLY|O_CREAT descriptor while the pager still believes it is
+    ** writable.  The first write lock taken on such a file fails with EBADF
+    ** -> SQLITE_IOERR_LOCK ("disk I/O error").  This broke VACUUM INTO
+    ** (which ATTACHes its destination as "vacuum_db") and any other write to
+    ** an attached database issued from a normal WCDB handle.  An attached
+    ** database is never the main database, so strip the private flag here
+    ** before opening it. */
+    flags &= ~SQLITE_OPEN_MAINDB_READONLY;
     rc = sqlite3ParseUri(db->pVfs->zName, zFile, &flags, &pVfs, &zPath, &zErr);
     if( rc!=SQLITE_OK ){
       if( rc==SQLITE_NOMEM ) sqlite3OomFault(db);
