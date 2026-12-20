@@ -726,6 +726,10 @@ void* sqlite3Codec(void *iCtx, void *data, Pgno pgno, int mode) {
       if(rc != SQLITE_OK) { /* clear results of failed cipher operation and set error */
         sqlcipher_memset((unsigned char*)buffer+offset, 0, page_sz-offset);
         sqlcipher_codec_ctx_set_error(ctx, rc);
+        /* Return NULL so the caller aborts instead of writing the zeroed buffer.
+           Otherwise pager may compute a valid WAL frame checksum over the zeroed
+           page and persist a corrupt committed frame. Matches upstream SQLCipher 4.4.2. */
+        return NULL;
       }
       return buffer; /* return persistent buffer data, pData remains intact */
       break;
