@@ -157,10 +157,10 @@ Pod::Spec.new do |sqlcipher|
     "ext/fts3/fts3_tokenizer.h",
     "keywordhash.h"
   ]
-  sqlcipher.watchos.deployment_target = "2.0"
-  sqlcipher.tvos.deployment_target = "9.0"
+  sqlcipher.watchos.deployment_target = "9.0"
+  sqlcipher.tvos.deployment_target = "15.0"
   sqlcipher.osx.deployment_target = "12.0"
-  sqlcipher.ios.deployment_target = "9.0"
+  sqlcipher.ios.deployment_target = "15.0"
   sqlcipher.frameworks = "Security", "Foundation"
   sqlcipher.requires_arc = false
   sqlcipher.pod_target_xcconfig = {
